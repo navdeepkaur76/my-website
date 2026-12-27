@@ -102,9 +102,12 @@
         .logo small {
             display: block;
             color: #aeb9c9;
-            font-size: 9px;
-            letter-spacing: 3px;
+            font-size: 8px;
+            font-weight: 500;
+            letter-spacing: 0.5px;
+            line-height: 1.4;
             margin-left: 36px;
+            white-space: normal;
         }
 
         .navbar {
@@ -647,6 +650,12 @@
                 font-size: 11px;
             }
 
+            .logo small {
+                margin-left: 30px;
+                font-size: 7px;
+                letter-spacing: 0.2px;
+            }
+
             .nav-actions {
                 gap: 7px;
             }
@@ -739,7 +748,30 @@
 
         }
 
-    </style>
+    
+/* GALLERY */
+.gallery-section{background:#fff}
+.gallery-upload{max-width:760px;margin:0 auto 35px;text-align:center;background:var(--light);border:2px dashed #c7d6ea;border-radius:12px;padding:32px 20px}
+.gallery-upload input{display:none}
+.gallery-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.gallery-item{border-radius:10px;overflow:hidden;background:var(--dark);aspect-ratio:4/3}
+.gallery-item img,.gallery-item video{width:100%;height:100%;object-fit:cover;display:block}
+.gallery-empty{grid-column:1/-1;text-align:center;color:var(--muted);font-size:14px;padding:30px}
+.gallery-status{font-size:13px;color:var(--muted);margin-top:14px;min-height:20px}
+@media(max-width:700px){.gallery-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:420px){.gallery-grid{grid-template-columns:1fr}}
+
+/* GALLERY LIGHTBOX */
+.gallery-item{cursor:zoom-in}
+.lightbox{position:fixed;inset:0;background:rgba(0,0,0,.94);z-index:2000;display:none;align-items:center;justify-content:center}
+.lightbox.open{display:flex}
+.lightbox img,.lightbox video{max-width:96vw;max-height:92vh;object-fit:contain;border-radius:6px}
+.lightbox-btn{position:absolute;background:rgba(255,255,255,.12);color:#fff;border:none;width:48px;height:48px;border-radius:50%;font-size:24px;cursor:pointer;display:flex;align-items:center;justify-content:center}
+.lightbox-btn:hover{background:var(--primary)}
+.lightbox-close{top:18px;right:18px}
+.lightbox-prev{left:14px;top:50%;transform:translateY(-50%)}
+.lightbox-next{right:14px;top:50%;transform:translateY(-50%)}
+</style>
 
     <!-- ================= CSS END ================= -->
 
@@ -757,7 +789,7 @@
 
             <a href="#home" class="logo">
                 <span>JJ</span> AUTOLAVAGGIO
-                <small>CAR WASH BRESCIA</small>
+                <small>At Esso Petrol Station · Via Travellino 2/B · 25017 Lonato del Garda (BS), Italy</small>
             </a>
 
             <nav class="navbar">
@@ -766,6 +798,7 @@
                 <a href="#services" data-i18n="navServices">Services</a>
                 <a href="#loyalty" data-i18n="navLoyalty">Loyalty Card</a>
                 <a href="#about" data-i18n="navAbout">About</a>
+            <a href="#gallery" data-i18n="navGallery">Galleria</a>
                 <a href="#contact" data-i18n="navContact">Contact</a>
 
             </nav>
@@ -1255,6 +1288,26 @@
         </section>
 
 
+
+        <!-- GALLERY SECTION -->
+        <section class="section gallery-section" id="gallery">
+            <div class="container">
+                <div class="section-heading">
+                    <p class="eyebrow" data-i18n="galleryEyebrow">GALLERIA</p>
+                    <h2 data-i18n="galleryTitle">GALLERIA FOTO E VIDEO</h2>
+                    <p data-i18n="galleryDescription">Carica le tue foto e i tuoi video — tutti possono condividere.</p>
+                </div>
+                <div class="gallery-upload">
+                    <label class="btn btn-primary" for="galleryFiles" style="cursor:pointer" data-i18n="galleryUpload">Carica foto / video</label>
+                    <input type="file" id="galleryFiles" accept="image/*,video/*" multiple>
+                    <p class="gallery-status" id="galleryStatus"></p>
+                </div>
+                <div class="gallery-grid" id="galleryGrid">
+                    <p class="gallery-empty" data-i18n="galleryEmpty">Nessun caricamento ancora. Condividi per primo!</p>
+                </div>
+            </div>
+        </section>
+
         <!-- CONTACT SECTION -->
 
         <section class="section contact-section" id="contact">
@@ -1443,6 +1496,7 @@
                 navLoyalty: "Loyalty",
                 navAbout: "About",
                 navContact: "Contact",
+                navGallery: "Gallery", galleryEyebrow: "GALLERY", galleryTitle: "PHOTO & VIDEO GALLERY", galleryDescription: "Upload your photos and videos — everyone can share.", galleryUpload: "Upload Photos / Videos", galleryEmpty: "No uploads yet. Be the first to share!",
                 navButton: "Contact Us",
 
                 heroEyebrow: "PROFESSIONAL CAR CARE",
@@ -1532,6 +1586,7 @@
                 navLoyalty: "Fedeltà",
                 navAbout: "Chi siamo",
                 navContact: "Contatti",
+                navGallery: "Galleria", galleryEyebrow: "GALLERIA", galleryTitle: "GALLERIA FOTO E VIDEO", galleryDescription: "Carica le tue foto e i tuoi video — tutti possono condividere.", galleryUpload: "Carica foto / video", galleryEmpty: "Nessun caricamento ancora. Condividi per primo!",
                 navButton: "Contattaci",
 
                 heroEyebrow: "CURA PROFESSIONALE DELL'AUTO",
@@ -1621,6 +1676,7 @@
                 navLoyalty: "Treuekarte",
                 navAbout: "Über uns",
                 navContact: "Kontakt",
+                navGallery: "Galerie", galleryEyebrow: "GALERIE", galleryTitle: "FOTO- & VIDEOGALERIE", galleryDescription: "Laden Sie Ihre Fotos und Videos hoch — jeder kann teilen.", galleryUpload: "Fotos / Videos hochladen", galleryEmpty: "Noch keine Uploads. Teilen Sie als Erster!",
                 navButton: "Kontaktieren Sie uns",
 
                 heroEyebrow: "PROFESSIONELLE AUTOPFLEGE",
@@ -1710,6 +1766,7 @@
                 navLoyalty: "Fidélité",
                 navAbout: "À propos",
                 navContact: "Contact",
+                navGallery: "Galerie", galleryEyebrow: "GALERIE", galleryTitle: "GALERIE PHOTOS ET VIDÉOS", galleryDescription: "Téléversez vos photos et vidéos — tout le monde peut partager.", galleryUpload: "Téléverser photos / vidéos", galleryEmpty: "Aucun téléversement pour le moment. Partagez en premier !",
                 navButton: "Contactez-nous",
 
                 heroEyebrow: "ENTRETIEN AUTOMOBILE PROFESSIONNEL",
@@ -1876,6 +1933,120 @@
     <!-- ================= JAVASCRIPT END ================= -->
 
 
+
+    <script>
+    // ===== GALLERY SETUP: paste your free Cloudinary details here =====
+    const CLOUDINARY_CLOUD_NAME = "brommnhe";      // e.g. "dabc12345"
+    const CLOUDINARY_UPLOAD_PRESET = "jj_gallery"; // unsigned preset, e.g. "jj_gallery"
+    const GALLERY_TAG = "jj-gallery";
+    // ==================================================================
+    const grid=document.getElementById('galleryGrid');
+    const statusEl=document.getElementById('galleryStatus');
+    const configured=!CLOUDINARY_CLOUD_NAME.startsWith('YOUR_');
+    function addItem(url,type){
+      const empty=grid.querySelector('.gallery-empty'); if(empty)empty.remove();
+      const d=document.createElement('div'); d.className='gallery-item';
+      d.innerHTML=type==='video'?`<video src="${url}" controls preload="metadata"></video>`:`<img src="${url}" loading="lazy" alt="Gallery upload">`;
+      grid.prepend(d);
+    }
+    async function loadGallery(){
+      // show uploads saved in this browser
+      JSON.parse(localStorage.getItem('jjGallery')||'[]').forEach(i=>addItem(i.url,i.type));
+      if(!configured) return;
+      // show everyone's uploads from Cloudinary (enable "Resource list" in Cloudinary Settings > Security)
+      for(const type of ['image','video']){
+        try{
+          const r=await fetch(`https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/${type}/list/${GALLERY_TAG}.json`);
+          if(!r.ok) continue;
+          const data=await r.json();
+          (data.resources||[]).forEach(res=>addItem(`https://res.cloudinary.com/${CLOUDINARY_CLOUD_NAME}/${type}/upload/${res.public_id}.${res.format}`,type));
+        }catch(e){}
+      }
+    }
+    document.getElementById('galleryFiles').addEventListener('change',async e=>{
+      const files=[...e.target.files]; if(!files.length)return;
+      if(!configured){
+        files.forEach(f=>addItem(URL.createObjectURL(f),f.type.startsWith('video')?'video':'image'));
+        statusEl.textContent=document.getElementById('languageSelector').value==='en'?'Preview only — add your Cloudinary cloud name + upload preset in the code so uploads save for everyone.':'Solo anteprima — aggiungi cloud name e upload preset Cloudinary nel codice per salvare i caricamenti per tutti.';
+        return;
+      }
+      statusEl.textContent=document.getElementById('languageSelector').value==='en'?'Uploading…':'Caricamento in corso…';
+      const saved=JSON.parse(localStorage.getItem('jjGallery')||'[]');
+      for(const f of files){
+        const type=f.type.startsWith('video')?'video':'image';
+        const fd=new FormData(); fd.append('file',f); fd.append('upload_preset',CLOUDINARY_UPLOAD_PRESET); fd.append('tags',GALLERY_TAG);
+        try{
+          const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${type}/upload`,{method:'POST',body:fd});
+          const data=await r.json();
+          if(data.secure_url){addItem(data.secure_url,type);saved.push({url:data.secure_url,type});}
+          else statusEl.textContent='Upload failed: '+(data.error?.message||'check preset settings');
+        }catch(err){statusEl.textContent='Upload failed. Check your connection.';}
+      }
+      localStorage.setItem('jjGallery',JSON.stringify(saved));
+      if(['Uploading…','Caricamento in corso…'].includes(statusEl.textContent))statusEl.textContent=document.getElementById('languageSelector').value==='en'?'Uploaded! Thank you 🎉':'Caricato! Grazie 🎉';
+      e.target.value='';
+    });
+    loadGallery();
+    </script>
+
+    <div class="lightbox" id="lightbox" role="dialog" aria-label="Full screen viewer">
+        <button class="lightbox-btn lightbox-close" id="lightboxClose" aria-label="Close">✕</button>
+        <button class="lightbox-btn lightbox-prev" id="lightboxPrev" aria-label="Previous">‹</button>
+        <div id="lightboxContent"></div>
+        <button class="lightbox-btn lightbox-next" id="lightboxNext" aria-label="Next">›</button>
+    </div>
+
+    <script>
+    // ===== GALLERY FULL-SCREEN LIGHTBOX =====
+    const lightbox=document.getElementById('lightbox');
+    const lbContent=document.getElementById('lightboxContent');
+    let lbItems=[],lbIndex=0;
+    function collectItems(){
+      lbItems=[...document.querySelectorAll('#galleryGrid .gallery-item')].map(el=>{
+        const v=el.querySelector('video'),i=el.querySelector('img');
+        return v?{url:v.src,type:'video'}:{url:i.src,type:'image'};
+      });
+    }
+    function showLightbox(idx){
+      collectItems(); if(!lbItems.length)return;
+      lbIndex=(idx+lbItems.length)%lbItems.length;
+      const it=lbItems[lbIndex];
+      lbContent.innerHTML=it.type==='video'
+        ?`<video src="${it.url}" controls autoplay></video>`
+        :`<img src="${it.url}" alt="Full screen photo">`;
+      lightbox.classList.add('open');
+      document.body.style.overflow='hidden';
+      if(document.documentElement.requestFullscreen)document.documentElement.requestFullscreen().catch(()=>{});
+    }
+    function closeLightbox(){
+      lightbox.classList.remove('open'); lbContent.innerHTML='';
+      document.body.style.overflow='';
+      if(document.fullscreenElement)document.exitFullscreen().catch(()=>{});
+    }
+    document.getElementById('galleryGrid').addEventListener('click',e=>{
+      const item=e.target.closest('.gallery-item'); if(!item)return;
+      const items=[...document.querySelectorAll('#galleryGrid .gallery-item')];
+      showLightbox(items.indexOf(item));
+    });
+    document.getElementById('lightboxClose').onclick=closeLightbox;
+    document.getElementById('lightboxPrev').onclick=e=>{e.stopPropagation();showLightbox(lbIndex-1);};
+    document.getElementById('lightboxNext').onclick=e=>{e.stopPropagation();showLightbox(lbIndex+1);};
+    lightbox.addEventListener('click',e=>{if(e.target===lightbox)closeLightbox();});
+    document.addEventListener('keydown',e=>{
+      if(!lightbox.classList.contains('open'))return;
+      if(e.key==='Escape')closeLightbox();
+      if(e.key==='ArrowLeft')showLightbox(lbIndex-1);
+      if(e.key==='ArrowRight')showLightbox(lbIndex+1);
+    });
+    let touchX=null;
+    lightbox.addEventListener('touchstart',e=>touchX=e.touches[0].clientX,{passive:true});
+    lightbox.addEventListener('touchend',e=>{
+      if(touchX===null)return;
+      const dx=e.changedTouches[0].clientX-touchX;
+      if(Math.abs(dx)>50)showLightbox(lbIndex+(dx<0?1:-1));
+      touchX=null;
+    },{passive:true});
+    </script>
 </body>
 
 </html>
