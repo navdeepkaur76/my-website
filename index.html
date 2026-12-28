@@ -164,7 +164,7 @@
             display: flex;
             align-items: center;
 
-            background-image: url("https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=2000&q=90");
+            background-image: url("https://res.cloudinary.com/brommnhe/image/upload/w_2000,c_fill,f_auto,q_auto/v1798460449/hgdspqu06vcpzeuv41wd.jpg");
 
             background-size: cover;
             background-position: center;
@@ -771,6 +771,28 @@
 .lightbox-close{top:18px;right:18px}
 .lightbox-prev{left:14px;top:50%;transform:translateY(-50%)}
 .lightbox-next{right:14px;top:50%;transform:translateY(-50%)}
+
+/* POLISH + DELETE */
+.gallery-item{position:relative;transition:transform .3s,box-shadow .3s}
+.gallery-item:hover{transform:translateY(-5px);box-shadow:0 14px 32px rgba(15,35,65,.22)}
+.gallery-delete{position:absolute;top:10px;right:10px;min-width:44px;height:44px;padding:0 12px;border:2px solid #fff;border-radius:999px;background:#d92d20;color:#fff;font-size:15px;font-weight:700;cursor:pointer;z-index:3;box-shadow:0 4px 14px rgba(0,0,0,.35)}
+.gallery-delete:hover{background:#d92d20}
+.section-heading h2{letter-spacing:.5px}
+.btn{border-radius:8px}
+.service-card,.contact-card{border-radius:14px}
+html{scroll-behavior:smooth}
+
+/* PRIMA/DOPO, REVIEWS, MAP */
+.ba-section{background:#fff}.ba-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:23px}
+.ba-card{border-radius:14px;overflow:hidden;box-shadow:0 5px 25px rgba(15,35,65,.10);transition:.3s;background:#fff}
+.ba-card:hover{transform:translateY(-6px);box-shadow:0 14px 32px rgba(15,35,65,.18)}
+.ba-card img{width:100%;height:340px;object-fit:cover;display:block}
+.reviews-section{background:var(--light);text-align:center}.reviews-stars{font-size:34px;color:#f5a623;letter-spacing:6px;margin-bottom:14px}
+.reviews-buttons{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.map-wrap{margin:42px auto 0;max-width:1000px;border-radius:14px;overflow:hidden;box-shadow:0 10px 30px rgba(15,35,65,.14)}
+.map-wrap iframe{width:100%;height:380px;border:0;display:block}
+@media(max-width:900px){.ba-grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:560px){.ba-grid{grid-template-columns:1fr}.ba-card img{height:300px}.map-wrap iframe{height:300px}}
 </style>
 
     <!-- ================= CSS END ================= -->
@@ -789,17 +811,19 @@
 
             <a href="#home" class="logo">
                 <span>JJ</span> AUTOLAVAGGIO
-                <small>At Esso Petrol Station · Via Travellino 2/B · 25017 Lonato del Garda (BS), Italy</small>
+                <small>Presso stazione Esso · Via Travellino 2/B · 25017 Lonato del Garda (BS), Italy</small>
             </a>
 
             <nav class="navbar">
 
                 <a href="#home" data-i18n="navHome">Home</a>
-                <a href="#services" data-i18n="navServices">Services</a>
-                <a href="#loyalty" data-i18n="navLoyalty">Loyalty Card</a>
-                <a href="#about" data-i18n="navAbout">About</a>
+                <a href="#services" data-i18n="navServices">Servizi</a>
+                <a href="#loyalty" data-i18n="navLoyalty">Fedeltà</a>
+                <a href="#about" data-i18n="navAbout">Chi siamo</a>
+            <a href="#prima-dopo" data-i18n="navBeforeAfter">Prima / Dopo</a>
             <a href="#gallery" data-i18n="navGallery">Galleria</a>
-                <a href="#contact" data-i18n="navContact">Contact</a>
+            <a href="#recensioni" data-i18n="navReviews">Recensioni</a>
+                <a href="#contact" data-i18n="navContact">Contatti</a>
 
             </nav>
 
@@ -814,9 +838,7 @@
 
                 </select>
 
-                <a href="#contact" class="nav-button" data-i18n="navButton">
-                    Contact Us
-                </a>
+                <a href="#contact" class="nav-button" data-i18n="navButton">Contattaci</a>
 
             </div>
 
@@ -836,39 +858,18 @@
 
             <div class="container hero-content">
 
-                <p class="eyebrow" data-i18n="heroEyebrow">
-                    PROFESSIONAL CAR CARE
-                </p>
+                <p class="eyebrow" data-i18n="heroEyebrow">JJ AUTOLAVAGGIO · LONATO DEL GARDA</p>
 
-                <h1 data-i18n="heroTitle">
-                    YOUR CAR DESERVES<br>THE BEST CLEAN.
-                </h1>
+                <h1 data-i18n="heroTitle">JJ AUTOLAVAGGIO<br>IL LAVAGGIO PROFESSIONALE A LONATO DEL GARDA</h1>
 
-                <p class="hero-description" data-i18n="heroDescription">
-                    Professional car washing and cleaning services in Lonato del Garda.
-                    Quality care for every journey.
-                </p>
+                <p class="hero-description" data-i18n="heroDescription">Lavaggio automatico, self-service e pulizia professionale degli interni presso la stazione Esso, Via Travellino 2/B. La tua auto merita il miglior lavaggio.</p>
 
                 <div class="hero-buttons">
-
-                    <a href="#services" class="btn btn-primary" data-i18n="heroButton">
-                        Explore Our Services
-                    </a>
-
-                    <a href="https://wa.me/393894510785"
-                       target="_blank"
-                       rel="noopener noreferrer"
-                       class="btn btn-outline"
-                       data-i18n="whatsappButton">
-
-                        WhatsApp Us
-
-                    </a>
-
+                    <a href="https://wa.me/393894510785" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="whatsappButton">Scrivici su WhatsApp</a>
+                    <a href="https://maps.app.goo.gl/uZo5vsmyPnArzHiTA" target="_blank" rel="noopener noreferrer" class="btn btn-outline" data-i18n="heroDirections">Indicazioni stradali</a>
+                    <a href="#services" class="btn btn-outline" data-i18n="heroButton">Scopri i servizi</a>
                 </div>
-
             </div>
-
         </section>
 
 
@@ -880,17 +881,17 @@
 
                 <div>
                     <strong>JJ</strong>
-                    <span data-i18n="trust1">Professional Car Care</span>
+                    <span data-i18n="trust1">Cura professionale dell'auto</span>
                 </div>
 
                 <div>
                     <strong>01</strong>
-                    <span data-i18n="trust2">Experienced Operators</span>
+                    <span data-i18n="trust2">Operatori esperti</span>
                 </div>
 
                 <div>
                     <strong>02</strong>
-                    <span data-i18n="trust3">Quality Cleaning</span>
+                    <span data-i18n="trust3">Pulizia di qualità</span>
                 </div>
 
             </div>
@@ -906,15 +907,11 @@
 
                 <div class="section-heading">
 
-                    <p class="eyebrow" data-i18n="servicesEyebrow">
-                        WHAT WE OFFER
-                    </p>
+                    <p class="eyebrow" data-i18n="servicesEyebrow">COSA OFFRIAMO</p>
 
-                    <h2 data-i18n="servicesTitle">OUR SERVICES</h2>
+                    <h2 data-i18n="servicesTitle">I NOSTRI SERVIZI</h2>
 
-                    <p data-i18n="servicesDescription">
-                        Choose the service your vehicle needs and contact us directly on WhatsApp.
-                    </p>
+                    <p data-i18n="servicesDescription">Scegli il servizio desiderato e contattaci direttamente su WhatsApp.</p>
 
                 </div>
 
@@ -926,17 +923,15 @@
 
                     <article class="service-card">
 
-                        <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=900&q=85"
+                        <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459892/qq2qrgcnvmrrtj1sgewn.jpg"
                              alt="Automatic car wash"
                              loading="lazy">
 
                         <div class="service-content">
 
-                            <h3 data-i18n="service1">Automatic Exterior Wash</h3>
+                            <h3 data-i18n="service1">Lavaggio esterno automatico</h3>
 
-                            <p data-i18n="service1Desc">
-                                A convenient exterior wash for your vehicle.
-                            </p>
+                            <p data-i18n="service1Desc">Un pratico lavaggio esterno per la tua auto.</p>
 
                             <div class="service-bottom">
 
@@ -944,11 +939,7 @@
 
                                 <button class="service-button"
                                         onclick="contactService('service1')"
-                                        data-i18n="askService">
-
-                                    Enquire
-
-                                </button>
+                                        data-i18n="askService">Richiedi informazioni</button>
 
                             </div>
 
@@ -961,17 +952,15 @@
 
                     <article class="service-card">
 
-                        <img src="https://images.unsplash.com/photo-1520340356584-f9917d1eea6f?auto=format&fit=crop&w=900&q=85"
+                        <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459894/xmjxzdrfzasfcyedofva.jpg"
                              alt="Manual car wash"
                              loading="lazy">
 
                         <div class="service-content">
 
-                            <h3 data-i18n="service2">Manual Exterior Wash</h3>
+                            <h3 data-i18n="service2">Lavaggio esterno manuale</h3>
 
-                            <p data-i18n="service2Desc">
-                                Careful manual exterior cleaning.
-                            </p>
+                            <p data-i18n="service2Desc">Pulizia esterna manuale accurata.</p>
 
                             <div class="service-bottom">
 
@@ -979,11 +968,7 @@
 
                                 <button class="service-button"
                                         onclick="contactService('service2')"
-                                        data-i18n="askService">
-
-                                    Enquire
-
-                                </button>
+                                        data-i18n="askService">Richiedi informazioni</button>
 
                             </div>
 
@@ -996,17 +981,15 @@
 
                     <article class="service-card">
 
-                        <img src="https://images.unsplash.com/photo-1601362840469-51e4d8d58785?auto=format&fit=crop&w=900&q=85"
+                        <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459896/ffpheaks9cgefe01tdot.jpg"
                              alt="Car interior cleaning"
                              loading="lazy">
 
                         <div class="service-content">
 
-                            <h3 data-i18n="service3">Interior Cleaning</h3>
+                            <h3 data-i18n="service3">Pulizia interni</h3>
 
-                            <p data-i18n="service3Desc">
-                                Cleaning and refreshing your car interior.
-                            </p>
+                            <p data-i18n="service3Desc">Pulizia e cura degli interni della tua auto.</p>
 
                             <div class="service-bottom">
 
@@ -1014,11 +997,7 @@
 
                                 <button class="service-button"
                                         onclick="contactService('service3')"
-                                        data-i18n="askService">
-
-                                    Enquire
-
-                                </button>
+                                        data-i18n="askService">Richiedi informazioni</button>
 
                             </div>
 
@@ -1031,17 +1010,15 @@
 
                     <article class="service-card">
 
-                        <img src="https://images.unsplash.com/photo-1503376780353-7e6692767b70?auto=format&fit=crop&w=900&q=85"
+                        <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459897/wwpepu2iparwaeeq9kz9.jpg"
                              alt="Complete car wash"
                              loading="lazy">
 
                         <div class="service-content">
 
-                            <h3 data-i18n="service4">Complete Wash</h3>
+                            <h3 data-i18n="service4">Lavaggio completo</h3>
 
-                            <p data-i18n="service4Desc">
-                                A combination of exterior and interior cleaning.
-                            </p>
+                            <p data-i18n="service4Desc">Una combinazione di pulizia esterna e interna.</p>
 
                             <div class="service-bottom">
 
@@ -1049,11 +1026,7 @@
 
                                 <button class="service-button"
                                         onclick="contactService('service4')"
-                                        data-i18n="askService">
-
-                                    Enquire
-
-                                </button>
+                                        data-i18n="askService">Richiedi informazioni</button>
 
                             </div>
 
@@ -1066,31 +1039,23 @@
 
                     <article class="service-card">
 
-                        <img src="https://images.unsplash.com/photo-1487754180451-c456f719a1fc?auto=format&fit=crop&w=900&q=85"
+                        <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459898/jrgxqxqnl9xnwb4spwbm.jpg"
                              alt="Upholstery cleaning"
                              loading="lazy">
 
                         <div class="service-content">
 
-                            <h3 data-i18n="service5">Upholstery Cleaning</h3>
+                            <h3 data-i18n="service5">Pulizia tappezzeria</h3>
 
-                            <p data-i18n="service5Desc">
-                                Special cleaning for vehicle upholstery.
-                            </p>
+                            <p data-i18n="service5Desc">Pulizia specifica della tappezzeria del veicolo.</p>
 
                             <div class="service-bottom">
 
-                                <span class="price quote" data-i18n="quote">
-                                    On request
-                                </span>
+                                <span class="price quote" data-i18n="quote">Su richiesta</span>
 
                                 <button class="service-button"
                                         onclick="contactService('service5')"
-                                        data-i18n="askService">
-
-                                    Enquire
-
-                                </button>
+                                        data-i18n="askService">Richiedi informazioni</button>
 
                             </div>
 
@@ -1103,31 +1068,23 @@
 
                     <article class="service-card">
 
-                        <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?auto=format&fit=crop&w=900&q=85"
+                        <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459893/grdvimxkqayhli5qooff.jpg"
                              alt="Leather interior cleaning"
                              loading="lazy">
 
                         <div class="service-content">
 
-                            <h3 data-i18n="service6">Leather Cleaning</h3>
+                            <h3 data-i18n="service6">Pulizia pelle</h3>
 
-                            <p data-i18n="service6Desc">
-                                Leather interior cleaning and hydration.
-                            </p>
+                            <p data-i18n="service6Desc">Pulizia e idratazione degli interni in pelle.</p>
 
                             <div class="service-bottom">
 
-                                <span class="price quote" data-i18n="quote">
-                                    On request
-                                </span>
+                                <span class="price quote" data-i18n="quote">Su richiesta</span>
 
                                 <button class="service-button"
                                         onclick="contactService('service6')"
-                                        data-i18n="askService">
-
-                                    Enquire
-
-                                </button>
+                                        data-i18n="askService">Richiedi informazioni</button>
 
                             </div>
 
@@ -1140,31 +1097,23 @@
 
                     <article class="service-card">
 
-                        <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=900&q=85"
+                        <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459905/qn7o2jyzine0bcwk6xwl.jpg"
                              alt="Motorcycle washing"
                              loading="lazy">
 
                         <div class="service-content">
 
-                            <h3 data-i18n="service7">Motorcycle Wash</h3>
+                            <h3 data-i18n="service7">Lavaggio moto</h3>
 
-                            <p data-i18n="service7Desc">
-                                Cleaning service for motorcycles.
-                            </p>
+                            <p data-i18n="service7Desc">Servizio di pulizia per motociclette.</p>
 
                             <div class="service-bottom">
 
-                                <span class="price quote" data-i18n="quote">
-                                    On request
-                                </span>
+                                <span class="price quote" data-i18n="quote">Su richiesta</span>
 
                                 <button class="service-button"
                                         onclick="contactService('service7')"
-                                        data-i18n="askService">
-
-                                    Enquire
-
-                                </button>
+                                        data-i18n="askService">Richiedi informazioni</button>
 
                             </div>
 
@@ -1177,31 +1126,23 @@
 
                     <article class="service-card">
 
-                        <img src="https://images.unsplash.com/photo-1619642751034-765dfdf7c58e?auto=format&fit=crop&w=900&q=85"
+                        <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459909/dberitcjyawhu1zolc9b.jpg"
                              alt="Vehicle detailing"
                              loading="lazy">
 
                         <div class="service-content">
 
-                            <h3 data-i18n="service8">Special Treatments</h3>
+                            <h3 data-i18n="service8">Trattamenti speciali</h3>
 
-                            <p data-i18n="service8Desc">
-                                Ask about sanitisation, air conditioning treatment, engine washing and more.
-                            </p>
+                            <p data-i18n="service8Desc">Chiedici informazioni su sanificazione, climatizzatore, lavaggio motore e altro.</p>
 
                             <div class="service-bottom">
 
-                                <span class="price quote" data-i18n="quote">
-                                    On request
-                                </span>
+                                <span class="price quote" data-i18n="quote">Su richiesta</span>
 
                                 <button class="service-button"
                                         onclick="contactService('service8')"
-                                        data-i18n="askService">
-
-                                    Enquire
-
-                                </button>
+                                        data-i18n="askService">Richiedi informazioni</button>
 
                             </div>
 
@@ -1213,13 +1154,7 @@
                 </div>
 
 
-                <p class="price-note" data-i18n="priceNote">
-
-                    Displayed prices are the listed prices for standard saloon cars.
-                    Other vehicle sizes and special treatments may require a quotation.
-                    Please contact us to confirm.
-
-                </p>
+                <p class="price-note" data-i18n="priceNote">I prezzi indicati si riferiscono alle berline standard. Per altre dimensioni di veicoli e trattamenti speciali potrebbe essere necessario un preventivo.</p>
 
             </div>
 
@@ -1252,7 +1187,7 @@
 
                 <div class="about-image">
 
-                    <img src="https://images.unsplash.com/photo-1607860108855-64acf2078ed9?auto=format&fit=crop&w=1000&q=85"
+                    <img src="https://res.cloudinary.com/brommnhe/image/upload/w_1000,c_fill,f_auto,q_auto/v1798459892/qq2qrgcnvmrrtj1sgewn.jpg"
                          alt="Professional car wash and vehicle cleaning"
                          loading="lazy">
 
@@ -1261,25 +1196,13 @@
 
                 <div class="about-content">
 
-                    <p class="eyebrow" data-i18n="aboutEyebrow">
-                        ABOUT US
-                    </p>
+                    <p class="eyebrow" data-i18n="aboutEyebrow">CHI SIAMO</p>
 
-                    <h2 data-i18n="aboutTitle">
-                        CARE FOR YOUR CAR. QUALITY YOU CAN SEE.
-                    </h2>
+                    <h2 data-i18n="aboutTitle">CURA PER LA TUA AUTO. QUALITÀ CHE SI VEDE.</h2>
 
-                    <p data-i18n="aboutDescription">
+                    <p data-i18n="aboutDescription">JJ Autolavaggio offre servizi di lavaggio e pulizia auto a Lonato del Garda, Brescia. Il nostro team si dedica alla cura professionale del tuo veicolo.</p>
 
-                        JJ Autolavaggio provides car washing and vehicle cleaning services
-                        in Lonato del Garda, Brescia. Our team focuses on professional care
-                        and a clean finish for your vehicle.
-
-                    </p>
-
-                    <a href="#contact" class="btn btn-primary" data-i18n="aboutButton">
-                        Get in Touch
-                    </a>
+                    <a href="#contact" class="btn btn-primary" data-i18n="aboutButton">Contattaci</a>
 
                 </div>
 
@@ -1288,6 +1211,14 @@
         </section>
 
 
+
+        
+        <section class="section ba-section" id="prima-dopo"><div class="container">
+            <div class="section-heading"><p class="eyebrow" data-i18n="baEyebrow">PRIMA / DOPO</p>
+            <h2 data-i18n="baTitle">RISULTATI CHE SI VEDONO</h2>
+            <p data-i18n="baDescription">Trasformazioni reali: interni, esterni e dettagli riportati a nuova vita.</p></div>
+            <div class="ba-grid"><figure class="ba-card"><img src="https://res.cloudinary.com/brommnhe/image/upload/w_900,c_fill,f_auto,q_auto/v1798459898/extpfkfzguirp24wqoy0.jpg" alt="Prima e dopo JJ Autolavaggio" loading="lazy"></figure><figure class="ba-card"><img src="https://res.cloudinary.com/brommnhe/image/upload/w_900,c_fill,f_auto,q_auto/v1798459899/buw9whzilt5oil5usher.jpg" alt="Prima e dopo JJ Autolavaggio" loading="lazy"></figure><figure class="ba-card"><img src="https://res.cloudinary.com/brommnhe/image/upload/w_900,c_fill,f_auto,q_auto/v1798459900/mho6eukrx5az5gthehaa.jpg" alt="Prima e dopo JJ Autolavaggio" loading="lazy"></figure><figure class="ba-card"><img src="https://res.cloudinary.com/brommnhe/image/upload/w_900,c_fill,f_auto,q_auto/v1798459901/q6lcifxoxuib4ascv6b3.jpg" alt="Prima e dopo JJ Autolavaggio" loading="lazy"></figure><figure class="ba-card"><img src="https://res.cloudinary.com/brommnhe/image/upload/w_900,c_fill,f_auto,q_auto/v1798459902/spgayvtbgnbi7gniykpj.jpg" alt="Prima e dopo JJ Autolavaggio" loading="lazy"></figure><figure class="ba-card"><img src="https://res.cloudinary.com/brommnhe/image/upload/w_900,c_fill,f_auto,q_auto/v1798459903/wviapmit8fkn5doj9go4.jpg" alt="Prima e dopo JJ Autolavaggio" loading="lazy"></figure></div>
+        </div></section>
 
         <!-- GALLERY SECTION -->
         <section class="section gallery-section" id="gallery">
@@ -1308,6 +1239,18 @@
             </div>
         </section>
 
+        
+        <section class="section reviews-section" id="recensioni"><div class="container">
+            <div class="section-heading"><p class="eyebrow" data-i18n="revEyebrow">RECENSIONI</p>
+            <h2 data-i18n="revTitle">COSA DICONO I NOSTRI CLIENTI</h2>
+            <p data-i18n="revDescription">Leggi le nostre recensioni su Google o lascia la tua — ci aiuta a crescere.</p></div>
+            <div class="reviews-stars">★★★★★</div>
+            <div class="reviews-buttons">
+                <a href="https://share.google/bQfULDVlvPUaCiOqY" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="revRead">Leggi le recensioni su Google</a>
+                <a href="https://share.google/bQfULDVlvPUaCiOqY" target="_blank" rel="noopener noreferrer" class="btn btn-dark" data-i18n="revWrite">Scrivi una recensione</a>
+            </div>
+        </div></section>
+
         <!-- CONTACT SECTION -->
 
         <section class="section contact-section" id="contact">
@@ -1316,17 +1259,11 @@
 
                 <div class="section-heading">
 
-                    <p class="eyebrow" data-i18n="contactEyebrow">
-                        VISIT OR CONTACT US
-                    </p>
+                    <p class="eyebrow" data-i18n="contactEyebrow">VIENI A TROVARCI O CONTATTACI</p>
 
-                    <h2 data-i18n="contactTitle">
-                        LET'S TALK ABOUT YOUR CAR
-                    </h2>
+                    <h2 data-i18n="contactTitle">PARLIAMO DELLA TUA AUTO</h2>
 
-                    <p data-i18n="contactDescription">
-                        Have a question or need more information? Get in touch.
-                    </p>
+                    <p data-i18n="contactDescription">Hai una domanda o desideri maggiori informazioni? Contattaci.</p>
 
                 </div>
 
@@ -1340,10 +1277,10 @@
 
                         <div class="contact-icon">📍</div>
 
-                        <h3 data-i18n="addressTitle">Our Location</h3>
+                        <h3 data-i18n="addressTitle">Dove siamo</h3>
 
                         <p>
-                            <span data-i18n="addressStation">At Esso Petrol Station</span>,<br>
+                            <span data-i18n="addressStation">Presso la stazione di servizio Esso</span>,<br>
                             Via Travellino 2/B,<br>
                             25017 Lonato del Garda (BS), Italy
                         </p>
@@ -1357,7 +1294,7 @@
 
                         <div class="contact-icon">📞</div>
 
-                        <h3 data-i18n="phoneTitle">Call Us</h3>
+                        <h3 data-i18n="phoneTitle">Chiamaci</h3>
 
                         <p>
 
@@ -1376,7 +1313,7 @@
 
                         <div class="contact-icon">✉️</div>
 
-                        <h3 data-i18n="emailTitle">Email Us</h3>
+                        <h3 data-i18n="emailTitle">Scrivici</h3>
 
                         <p>
 
@@ -1395,18 +1332,20 @@
 
                 <div class="opening-hours">
 
-                    <h3 data-i18n="hoursTitle">Opening Hours</h3>
+                    <h3 data-i18n="hoursTitle">Orari di apertura</h3>
 
-                    <p data-i18n="hoursWeek">
-                        Monday – Saturday: 07:00 – 19:00
-                    </p>
+                    <p data-i18n="hoursWeek">Lunedì – Sabato: 07:00 – 19:00</p>
 
-                    <p data-i18n="hoursSunday">
-                        Sunday: 07:00 – 14:00
-                    </p>
+                    <p data-i18n="hoursSunday">Domenica: 07:00 – 14:00</p>
 
                 </div>
 
+
+                
+                <div class="map-wrap">
+                    <iframe title="JJ Autolavaggio - Google Maps" src="https://www.google.com/maps?q=JJ+Autolavaggio+Via+Travellino+2%2FB+25017+Lonato+del+Garda+BS&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+                </div>
+                <p style="text-align:center;margin-top:18px"><a href="https://maps.app.goo.gl/uZo5vsmyPnArzHiTA" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-i18n="mapButton">Apri in Google Maps</a></p>
 
                 <!-- CONTACT BUTTONS -->
 
@@ -1416,20 +1355,12 @@
                        target="_blank"
                        rel="noopener noreferrer"
                        class="btn btn-primary"
-                       data-i18n="contactWhatsApp">
-
-                        Chat on WhatsApp
-
-                    </a>
+                       data-i18n="contactWhatsApp">Chatta su WhatsApp</a>
 
 
                     <a href="mailto:MANDYENI93@GMAIL.COM?subject=Enquiry%20-%20JJ%20Autolavaggio"
                        class="btn btn-dark"
-                       data-i18n="contactEmail">
-
-                        Ask a Question by Email
-
-                    </a>
+                       data-i18n="contactEmail">Fai una domanda via email</a>
 
                 </div>
 
@@ -1450,15 +1381,13 @@
                 <span>JJ</span> AUTOLAVAGGIO
             </a>
 
-            <p>CAR WASH BRESCIA</p>
+            <p>AUTOLAVAGGIO · LONATO DEL GARDA (BS)</p>
 
             <p>
 
                 © <span id="year"></span> JJ Autolavaggio.
 
-                <span data-i18n="copyright">
-                    All rights reserved.
-                </span>
+                <span data-i18n="copyright">Tutti i diritti riservati.</span>
 
             </p>
 
@@ -1496,12 +1425,13 @@
                 navLoyalty: "Loyalty",
                 navAbout: "About",
                 navContact: "Contact",
-                navGallery: "Gallery", galleryEyebrow: "GALLERY", galleryTitle: "PHOTO & VIDEO GALLERY", galleryDescription: "Upload your photos and videos — everyone can share.", galleryUpload: "Upload Photos / Videos", galleryEmpty: "No uploads yet. Be the first to share!",
+                navGallery: "Gallery",
+                navBeforeAfter: "Before / After", navReviews: "Reviews", heroDirections: "Get Directions", baEyebrow: "BEFORE / AFTER", baTitle: "RESULTS YOU CAN SEE", baDescription: "Real transformations: interiors, exteriors and details brought back to life.", revEyebrow: "REVIEWS", revTitle: "WHAT OUR CUSTOMERS SAY", revDescription: "Read our Google reviews or leave yours — it helps us grow.", revRead: "Read Reviews on Google", revWrite: "Write a Review", mapTitle: "WHERE WE ARE", mapButton: "Open in Google Maps", galleryEyebrow: "GALLERY", galleryTitle: "PHOTO & VIDEO GALLERY", galleryDescription: "Upload your photos and videos — everyone can share.", galleryUpload: "Upload Photos / Videos", galleryEmpty: "No uploads yet. Be the first to share!",
                 navButton: "Contact Us",
 
-                heroEyebrow: "PROFESSIONAL CAR CARE",
-                heroTitle: "YOUR CAR DESERVES<br>THE BEST CLEAN.",
-                heroDescription: "Professional car washing and cleaning services in Lonato del Garda. Quality care for every journey.",
+                heroEyebrow: "JJ AUTOLAVAGGIO · LONATO DEL GARDA",
+                heroTitle: "JJ AUTOLAVAGGIO<br>PROFESSIONAL CAR WASH IN LONATO DEL GARDA",
+                heroDescription: "Automatic wash, self-service and professional interior cleaning at the Esso station, Via Travellino 2/B. Your car deserves the best clean.",
                 heroButton: "Explore Our Services",
                 whatsappButton: "WhatsApp Us",
 
@@ -1586,12 +1516,13 @@
                 navLoyalty: "Fedeltà",
                 navAbout: "Chi siamo",
                 navContact: "Contatti",
-                navGallery: "Galleria", galleryEyebrow: "GALLERIA", galleryTitle: "GALLERIA FOTO E VIDEO", galleryDescription: "Carica le tue foto e i tuoi video — tutti possono condividere.", galleryUpload: "Carica foto / video", galleryEmpty: "Nessun caricamento ancora. Condividi per primo!",
+                navGallery: "Galleria",
+                navBeforeAfter: "Prima / Dopo", navReviews: "Recensioni", heroDirections: "Indicazioni stradali", baEyebrow: "PRIMA / DOPO", baTitle: "RISULTATI CHE SI VEDONO", baDescription: "Trasformazioni reali: interni, esterni e dettagli riportati a nuova vita.", revEyebrow: "RECENSIONI", revTitle: "COSA DICONO I NOSTRI CLIENTI", revDescription: "Leggi le nostre recensioni su Google o lascia la tua — ci aiuta a crescere.", revRead: "Leggi le recensioni su Google", revWrite: "Scrivi una recensione", mapTitle: "DOVE SIAMO", mapButton: "Apri in Google Maps", galleryEyebrow: "GALLERIA", galleryTitle: "GALLERIA FOTO E VIDEO", galleryDescription: "Carica le tue foto e i tuoi video — tutti possono condividere.", galleryUpload: "Carica foto / video", galleryEmpty: "Nessun caricamento ancora. Condividi per primo!",
                 navButton: "Contattaci",
 
-                heroEyebrow: "CURA PROFESSIONALE DELL'AUTO",
-                heroTitle: "LA TUA AUTO MERITA<br>IL MIGLIOR LAVAGGIO.",
-                heroDescription: "Servizi professionali di lavaggio e pulizia auto a Lonato del Garda.",
+                heroEyebrow: "JJ AUTOLAVAGGIO · LONATO DEL GARDA",
+                heroTitle: "JJ AUTOLAVAGGIO<br>IL LAVAGGIO PROFESSIONALE A LONATO DEL GARDA",
+                heroDescription: "Lavaggio automatico, self-service e pulizia professionale degli interni presso la stazione Esso, Via Travellino 2/B. La tua auto merita il miglior lavaggio.",
                 heroButton: "Scopri i servizi",
                 whatsappButton: "Scrivici su WhatsApp",
 
@@ -1676,7 +1607,8 @@
                 navLoyalty: "Treuekarte",
                 navAbout: "Über uns",
                 navContact: "Kontakt",
-                navGallery: "Galerie", galleryEyebrow: "GALERIE", galleryTitle: "FOTO- & VIDEOGALERIE", galleryDescription: "Laden Sie Ihre Fotos und Videos hoch — jeder kann teilen.", galleryUpload: "Fotos / Videos hochladen", galleryEmpty: "Noch keine Uploads. Teilen Sie als Erster!",
+                navGallery: "Galerie",
+                navBeforeAfter: "Vorher / Nachher", navReviews: "Bewertungen", heroDirections: "Route planen", baEyebrow: "VORHER / NACHHER", baTitle: "ERGEBNISSE, DIE MAN SIEHT", baDescription: "Echte Verwandlungen: Innenraum, Außenbereich und Details wie neu.", revEyebrow: "BEWERTUNGEN", revTitle: "WAS UNSERE KUNDEN SAGEN", revDescription: "Lesen Sie unsere Google-Bewertungen oder schreiben Sie Ihre.", revRead: "Bewertungen auf Google lesen", revWrite: "Bewertung schreiben", mapTitle: "WO WIR SIND", mapButton: "In Google Maps öffnen", galleryEyebrow: "GALERIE", galleryTitle: "FOTO- & VIDEOGALERIE", galleryDescription: "Laden Sie Ihre Fotos und Videos hoch — jeder kann teilen.", galleryUpload: "Fotos / Videos hochladen", galleryEmpty: "Noch keine Uploads. Teilen Sie als Erster!",
                 navButton: "Kontaktieren Sie uns",
 
                 heroEyebrow: "PROFESSIONELLE AUTOPFLEGE",
@@ -1766,7 +1698,8 @@
                 navLoyalty: "Fidélité",
                 navAbout: "À propos",
                 navContact: "Contact",
-                navGallery: "Galerie", galleryEyebrow: "GALERIE", galleryTitle: "GALERIE PHOTOS ET VIDÉOS", galleryDescription: "Téléversez vos photos et vidéos — tout le monde peut partager.", galleryUpload: "Téléverser photos / vidéos", galleryEmpty: "Aucun téléversement pour le moment. Partagez en premier !",
+                navGallery: "Galerie",
+                navBeforeAfter: "Avant / Après", navReviews: "Avis", heroDirections: "Itinéraire", baEyebrow: "AVANT / APRÈS", baTitle: "DES RÉSULTATS VISIBLES", baDescription: "Transformations réelles : intérieur, extérieur et détails comme neufs.", revEyebrow: "AVIS", revTitle: "CE QUE DISENT NOS CLIENTS", revDescription: "Lisez nos avis Google ou laissez le vôtre.", revRead: "Lire les avis sur Google", revWrite: "Écrire un avis", mapTitle: "OÙ NOUS SOMMES", mapButton: "Ouvrir dans Google Maps", galleryEyebrow: "GALERIE", galleryTitle: "GALERIE PHOTOS ET VIDÉOS", galleryDescription: "Téléversez vos photos et vidéos — tout le monde peut partager.", galleryUpload: "Téléverser photos / vidéos", galleryEmpty: "Aucun téléversement pour le moment. Partagez en premier !",
                 navButton: "Contactez-nous",
 
                 heroEyebrow: "ENTRETIEN AUTOMOBILE PROFESSIONNEL",
@@ -1943,15 +1876,29 @@
     const grid=document.getElementById('galleryGrid');
     const statusEl=document.getElementById('galleryStatus');
     const configured=!CLOUDINARY_CLOUD_NAME.startsWith('YOUR_');
-    function addItem(url,type){
+    function addItem(url,type,deleteToken){
       const empty=grid.querySelector('.gallery-empty'); if(empty)empty.remove();
-      const d=document.createElement('div'); d.className='gallery-item';
-      d.innerHTML=type==='video'?`<video src="${url}" controls preload="metadata"></video>`:`<img src="${url}" loading="lazy" alt="Gallery upload">`;
+      const d=document.createElement('div'); d.className='gallery-item'; d.dataset.url=url;
+      d.innerHTML=(type==='video'?`<video src="${url}" controls preload="metadata"></video>`:`<img src="${url}" loading="lazy" alt="Gallery upload">`)
+        +`<button class="gallery-delete" title="Elimina / Delete" aria-label="Delete">🗑 Elimina</button>`;
+      d.querySelector('.gallery-delete').addEventListener('click',async e=>{
+        e.stopPropagation();
+        const it=document.getElementById('languageSelector').value!=='en';
+        if(!confirm(it?'Eliminare questo file dalla galleria?':'Delete this file from the gallery?'))return;
+        const token=deleteToken||(JSON.parse(localStorage.getItem('jjGallery')||'[]').find(i=>i.url===url)||{}).deleteToken;
+        if(token){
+          try{await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/delete_by_token`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({token})});}catch(err){}
+        }
+        const saved=JSON.parse(localStorage.getItem('jjGallery')||'[]').filter(i=>i.url!==url);
+        localStorage.setItem('jjGallery',JSON.stringify(saved));
+        d.remove();
+        statusEl.textContent=token?(it?'Eliminato.':'Deleted.'):(it?'Rimosso da questo dispositivo. Per eliminarlo per tutti: Cloudinary → Assets → seleziona il file → Delete.':'Removed from this device. To delete for everyone: Cloudinary → Assets → select file → Delete.');
+      });
       grid.prepend(d);
     }
     async function loadGallery(){
       // show uploads saved in this browser
-      JSON.parse(localStorage.getItem('jjGallery')||'[]').forEach(i=>addItem(i.url,i.type));
+      JSON.parse(localStorage.getItem('jjGallery')||'[]').forEach(i=>addItem(i.url,i.type,i.deleteToken));
       if(!configured) return;
       // show everyone's uploads from Cloudinary (enable "Resource list" in Cloudinary Settings > Security)
       for(const type of ['image','video']){
@@ -1974,11 +1921,11 @@
       const saved=JSON.parse(localStorage.getItem('jjGallery')||'[]');
       for(const f of files){
         const type=f.type.startsWith('video')?'video':'image';
-        const fd=new FormData(); fd.append('file',f); fd.append('upload_preset',CLOUDINARY_UPLOAD_PRESET); fd.append('tags',GALLERY_TAG);
+        const fd=new FormData(); fd.append('file',f); fd.append('upload_preset',CLOUDINARY_UPLOAD_PRESET); fd.append('tags',GALLERY_TAG); fd.append('return_delete_token','true');
         try{
           const r=await fetch(`https://api.cloudinary.com/v1_1/${CLOUDINARY_CLOUD_NAME}/${type}/upload`,{method:'POST',body:fd});
           const data=await r.json();
-          if(data.secure_url){addItem(data.secure_url,type);saved.push({url:data.secure_url,type});}
+          if(data.secure_url){addItem(data.secure_url,type,data.delete_token);saved.push({url:data.secure_url,type,deleteToken:data.delete_token});}
           else statusEl.textContent='Upload failed: '+(data.error?.message||'check preset settings');
         }catch(err){statusEl.textContent='Upload failed. Check your connection.';}
       }
